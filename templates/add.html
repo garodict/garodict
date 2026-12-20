@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add Entry (admin)</h1>
+<a href="{{ url_for('admin_logout') }}">Logout</a>
+
+{% if message %}<div class="msg {% if 'Wrong' in message or 'Please' in message or 'Unknown' in message %}error{% endif %}">{{ message }}</div>{% endif %}
+
+<form method="post">
+  <label>Section</label>
+  <select name="section" id="section" required>
+    {% for key, info in sections.items() %}
+      <option value="{{ key }}"
+              data-need-en="{{ 'yes' if info.need_en else 'no' }}"
+              data-label1="{{ info.label1 }}"
+              data-label2="{{ info.label2 }}"
+              data-layout="{{ info.layout }}">{{ info.title }}</option>
+    {% endfor %}
+  </select>
+
+  <div id="pos-box">
+    <label for="word_type">Part of Speech</label>
+    <select name="word_type" id="word_type">
+      <option value="">Select Part of Speech</option>
+      <option value="Noun">Noun</option>
+      <option value="Pronoun">Pronoun</option>
+      <option value="Verb">Verb</option>
+      <option value="Adjective">Adjective</option>
+      <option value="Adverb">Adverb</option>
+      <option value="Preposition">Preposition</option>
+      <option value="Conjunction">Conjunction</option>
+      <option value="Interjection">Interjection</option>
+      <option value="Determiner">Determiner</option>
+    </select>
+  </div>
+
+  <label id="label1">First field</label>
+  <input type="text" name="text1" id="text1" required>
+
+  <label id="label2">Second field</label>
+  <input type="text" name="text2" id="text2" required>
+
+  <div id="en-box">
+    <label>Explanation in English (optional)</label>
+    <textarea name="explain_en" id="explain_en" rows="3"></textarea>
+  </div>
+
+  <label>Explanation in Garo (optional, summary)</label>
+  <textarea name="explain_garo" id="explain_garo" rows="4"></textarea>
+
+  <button type="submit">Save</button>
+</form>
+
+<script>
+  const sectionSelect = document.getElementById("section");
+  const enBox = document.getElementById("en-box");
+  const enField = document.getElementById("explain_en");
+  const garoField = document.getElementById("explain_garo");
+  const label1 = document.getElementById("label1");
+  const label2 = document.getElementById("label2");
+
+  function updateForm() {
+    const opt = sectionSelect.options[sectionSelect.selectedIndex];
+    const needEn = opt.dataset.needEn === "yes";
+
+    enBox.style.display = needEn ? "" : "none";
+    enField.disabled = !needEn;   // disabled fields are not sent to the server
+    if (!needEn) enField.value = "";
+
+    label1.textContent = opt.dataset.label1;
+    label2.textContent = opt.dataset.label2;
+
+    // Agan gets a bigger box for the Garo summary
+    const isAgan = opt.dataset.layout === "agan";
+    garoField.rows = isAgan ? 12 : 4;
+  }
+
+  sectionSelect.addEventListener("change", updateForm);
+  updateForm();
+</script>
+{% endblock %}
