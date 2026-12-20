@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>English to Garo Dictionary</h1>
+
+<form action="{{ url_for('search') }}" method="get">
+  <input type="text" name="q" placeholder="Search English or Garo words">
+  <button type="submit">Search</button>
+</form>
+
+<h2>Sections</h2>
+<ul>
+  {% for key, info in sections.items() %}
+    <li><a href="{{ url_for('section_page', key=key) }}">{{ info.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

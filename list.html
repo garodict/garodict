@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form action="" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search">
+  <button type="submit">Search</button>
+</form>
+
+{% if q and not results %}
+  <p>No results for "{{ q }}".</p>
+
+{% elif results and layout == 'agan' %}
+  {% for r in results %}
+  <div class="agan-card">
+    <div class="agan-idiom">{{ r.text1 }}</div>
+    <div class="agan-meaning"><strong>Miksongani:</strong> {{ r.text2 }}</div>
+    {% if r.explain_garo %}
+      <div class="big-box">{{ r.explain_garo }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+{% elif results and layout == 'katta' %}
+<table class="katta-table">
+  <thead>
+    <tr>
+      <th>{{ label1 }}</th>
+      <th>{{ label2 }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in results %}
+    <tr>
+      <td>{{ r.text1 }}</td>
+      <td>{{ r.text2 }}</td>
+    </tr>
+    {% if r.explain_garo %}
+    <tr>
+      <td colspan="2"><div class="big-box">{{ r.explain_garo }}</div></td>
+    </tr>
+    {% endif %}
+    {% endfor %}
+  </tbody>
+</table>
+
+{% elif results %}
+<table>
+  <thead>
+    <tr>
+      <th>Word / Term</th>
+      <th>Meaning / Translation</th>
+      <th>Explanation</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in results %}
+    <tr>
+      <td>
+        {{ r.text1 }}
+        <div class="explain">{{ sections[r.section].title }}</div>
+      </td>
+      <td>{{ r.text2 }}</td>
+      <td>
+        {% if r.explain_en %}<div><strong>English:</strong> {{ r.explain_en }}</div>{% endif %}
+        {% if r.explain_garo %}<div><strong>Garo:</strong> {{ r.explain_garo }}</div>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
