@@ -1,0 +1,318 @@
+/* ---------- Base ---------- */
+:root {
+  --bg: #f7f5f0;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --accent: #2e7d5b;
+  --accent-dark: #1f5c41;
+  --border: #dcd8cc;
+  --success-bg: #e8f5ee;
+  --success-border: #8cc9a6;
+  --error-bg: #fdecea;
+  --error-border: #e5a09a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1, h2 {
+  color: var(--accent-dark);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-top: 0.5em;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-top: 1.5em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+nav a {
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+/* ---------- Forms ---------- */
+form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 8px;
+  color: var(--accent-dark);
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 4px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(46, 125, 91, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+/* Search bar on the list pages */
+form[action=""] {
+  display: flex;
+  gap: 8px;
+}
+
+form[action=""] input[type="text"] {
+  margin: 0;
+  flex: 1;
+}
+
+form[action=""] button {
+  white-space: nowrap;
+}
+
+/* ---------- Messages ---------- */
+.msg {
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  margin: 12px 0;
+}
+
+.msg.error {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+}
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #eef3ef;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: #fbfaf6;
+}
+
+.explain {
+  font-size: 0.88em;
+  color: var(--muted);
+}
+
+td div + div {
+  margin-top: 4px;
+}
+
+/* ---------- Home page section list ---------- */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+}
+
+ul li a {
+  display: block;
+  font-weight: 600;
+}
+
+/* ---------- Agan Me·apa cards ---------- */
+.agan-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.agan-idiom {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+}
+
+.agan-meaning {
+  margin-bottom: 12px;
+}
+
+/* ---------- Big summary box (Garo explanation) ---------- */
+.big-box {
+  background: #fbfaf6;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+  padding: 16px;
+  min-height: 120px;
+  white-space: pre-wrap;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ---------- Katta Ku·jikse table ---------- */
+.katta-table td {
+  width: 50%;
+  font-size: 1.05rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 8px;
+  }
+
+  td {
+    border: none;
+    padding: 6px 8px;
+  }
+}
+
+
+/* ---------- Site header and footer ---------- */
+.site-header {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+
+.site-name {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
