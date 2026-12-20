@@ -1,0 +1,6 @@
+words.db
+*.db
+instance/
+__pycache__/
+venv/
+.env

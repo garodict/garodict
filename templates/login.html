@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Login</h1>
+
+{% if message %}<div class="msg">{{ message }}</div>{% endif %}
+
+<form method="post" action="{{ url_for('admin_login') }}">
+  <input type="hidden" name="next" value="{{ next or '' }}">
+
+  <label>Admin password</label><br>
+  <input type="password" name="password" autofocus style="width:100%; padding:6px;"><br><br>
+
+  <button type="submit" style="padding:8px 18px;">Login</button>
+</form>
+{% endblock %}
